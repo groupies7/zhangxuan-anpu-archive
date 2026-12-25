@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的檔案 · 三種改版方案演示</title>
+<style>
+:root {
+  --bg: #100e0d; --panel: #1a1615; --text: #f4ede5; --muted: #b9aea4;
+  --line: rgba(244, 237, 229, .16); --accent: #d9b18a; --accent-rgb: 217, 177, 138; --anpu: #e23b26;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text);
+  background: linear-gradient(180deg, rgba(16,14,13,.54), rgba(16,14,13,.76)), radial-gradient(circle at 20% 0%, rgba(217,177,138,.12), transparent 28rem), var(--bg);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  line-height: 1.65;
+}
+.demo-nav {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 14px 28px; border-bottom: 1px solid var(--line);
+  background: rgba(16,14,13,.95); backdrop-filter: blur(8px);
+}
+.demo-nav b { font-size: 14px; letter-spacing: .12em; color: var(--accent); }
+.demo-nav small { color: var(--muted); font-size: 12px; margin-left: 12px; }
+.demo-nav .links { display: flex; gap: 10px; }
+.demo-nav .links a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 12px; text-decoration: none; }
+.demo-nav .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+.wrap { width: min(calc(100% - 48px), 1120px); margin: 0 auto; padding: 44px 0 20px; }
+.option-label { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.option-label span { color: var(--accent); font: 700 12px ui-monospace, monospace; letter-spacing: .18em; }
+.option-label h2 { margin: 0; font-size: 26px; font-weight: 500; }
+.option-label p { margin: 0 0 0 auto; color: var(--muted); font-size: 12px; }
+.section { padding: 0 0 56px; }
+.section + .section { padding-top: 36px; border-top: 1px dashed rgba(244,237,229,.14); }
+.eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 26px; }
+.section-head h1 { margin: 0; font-size: 34px; font-weight: 500; letter-spacing: .01em; }
+.section-head p { max-width: 340px; margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.subhead { margin: 32px 0 14px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+.period-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--accent); }
+.period-dot.is-ap { background: var(--anpu); }
+
+/* ---------- 共用收藏胶囊 ---------- */
+.archive-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.archive-chip { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,248,240,.045); text-decoration: none; color: var(--text); }
+.archive-chip.is-ap { border-color: rgba(226,59,38,.38); }
+.archive-chip img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.archive-chip span { display: grid; }
+.archive-chip b { font-size: 13px; font-weight: 500; }
+.archive-chip small { color: var(--muted); font-size: 11px; }
+.state-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font: 700 10px ui-monospace, monospace; letter-spacing: .04em; }
+.state-tag.is-rated { color: var(--accent); background: rgba(var(--accent-rgb),.14); }
+.state-tag.is-ap { color: #ff8b7b; background: rgba(226,59,38,.16); }
+.state-tag.is-unrated { color: #8b8078; border: 1px solid rgba(244,237,229,.14); }
+
+/* ---------- 方案 A ---------- */
+.a-stats { display: grid; grid-template-columns: 1.65fr repeat(4, 1fr); gap: 14px; }
+.a-stat { padding: 20px 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,248,240,.045); }
+.a-stat.is-primary { border-color: rgba(217,177,138,.45); background: linear-gradient(140deg, rgba(217,177,138,.13), rgba(255,248,240,.03)); }
+.a-stat strong, .a-stat span { display: block; }
+.a-stat strong { font: 500 28px Georgia, serif; }
+.a-stat.is-primary strong { font-size: 32px; }
+.a-stat span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.a-progress { height: 4px; margin-top: 12px; border-radius: 999px; background: rgba(244,237,229,.12); overflow: hidden; }
+.a-progress i { display: block; height: 100%; width: 19%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #f0d3b4); }
+.a-primary-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; color: var(--muted); font-size: 11px; }
+.a-primary-foot a { color: var(--accent); text-decoration: none; font-size: 11px; }
+.a-stat.is-done strong::after { content: " ✓"; color: #9fc9a4; font-size: 16px; }
+
+.top-list { display: grid; gap: 2px; }
+.top-row { display: grid; grid-template-columns: 30px minmax(0,1fr) 132px 44px 20px; gap: 14px; align-items: center; padding: 7px 10px; border-bottom: 1px solid rgba(244,237,229,.08); border-radius: 8px; }
+.top-row:last-child { border-bottom: 0; }
+.top-row.is-top3 { background: rgba(217,177,138,.055); }
+.top-row.is-top3.is-ap { background: rgba(226,59,38,.065); }
+.top-rank { color: var(--accent); font: 700 12px ui-monospace, monospace; }
+.top-row.is-ap .top-rank { color: var(--anpu); }
+.top-row.is-top3 .top-rank { font-size: 14px; }
+.top-copy { min-width: 0; }
+.top-copy strong, .top-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-copy strong { font-size: 14px; font-weight: 500; }
+.top-copy small { color: var(--muted); font-size: 11px; }
+.top-bar { height: 5px; border-radius: 999px; background: rgba(244,237,229,.1); overflow: hidden; }
+.top-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.top-row.is-ap .top-bar i { background: var(--anpu); }
+.top-score { color: var(--text); font: 700 14px Georgia, serif; text-align: right; }
+.top-arrow { color: var(--muted); font-size: 13px; opacity: 0; text-align: right; }
+.top-row:hover .top-arrow { opacity: 1; }
+.note-badge { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid rgba(217,177,138,.4); border-radius: 4px; color: var(--accent); font: 700 10px ui-monospace, monospace; vertical-align: 1px; }
+
+/* ---------- 方案 B ---------- */
+.b-periods { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+.b-panel { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(150deg, rgba(217,177,138,.08), rgba(255,248,240,.02)); }
+.b-panel.is-ap { border-color: rgba(226,59,38,.34); background: linear-gradient(150deg, rgba(226,59,38,.1), rgba(255,248,240,.02)); }
+.b-panel-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.b-panel-head h3 { margin: 0; font-size: 20px; font-weight: 500; }
+.b-panel-head em { color: var(--accent); font: 700 12px ui-monospace, monospace; font-style: normal; letter-spacing: .14em; }
+.b-panel.is-ap .b-panel-head em { color: var(--anpu); }
+.b-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.b-numbers strong, .b-numbers span { display: block; }
+.b-numbers strong { font: 500 26px Georgia, serif; }
+.b-numbers span { color: var(--muted); font-size: 11px; }
+.b-progress-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+.b-progress { height: 5px; border-radius: 999px; background: rgba(244,237,229,.1); overflow: hidden; }
+.b-progress i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.b-panel.is-ap .b-progress i { background: var(--anpu); }
+.b-group-label { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--accent); font: 700 11px ui-monospace, monospace; letter-spacing: .16em; }
+.b-group-label.is-ap { color: var(--anpu); }
+.b-group-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.b-group + .b-group { margin-top: 22px; }
+
+/* ---------- 方案 C ---------- */
+.c-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.c-tabs { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,248,240,.03); }
+.c-tabs button { padding: 5px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 11px ui-monospace, monospace; letter-spacing: .06em; }
+.c-tabs button.active { background: var(--accent); color: #100e0d; }
+.c-tabs button.active.is-ap { background: var(--anpu); color: #fff; }
+.c-hint { margin-left: auto; color: var(--muted); font-size: 11px; }
+.c-cta { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 5px 13px; border: 1px solid rgba(217,177,138,.45); border-radius: 999px; color: var(--accent); font-size: 11px; text-decoration: none; }
+.c-comment-preview { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+.c-comment { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; background: rgba(255,248,240,.04); }
+.c-comment.is-ap { border-left-color: var(--anpu); }
+.c-comment img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.c-comment div { min-width: 0; }
+.c-comment span { color: var(--muted); font-size: 11px; }
+.c-comment p { margin: 4px 0 0; color: #d5c9bf; font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<nav class="demo-nav">
+  <div><b>我的檔案 · 改版演示</b><small>/data 為示意，版式按真實頁面繪製</small></div>
+  <div class="links"><a href="#optA">方案 A</a><a href="#optB">方案 B</a><a href="#optC">方案 C</a></div>
+</nav>
+
+<!-- ============ 方案 A ============ -->
+<div class="wrap" id="optA">
+  <div class="option-label"><span>OPTION A</span><h2>視覺與數據表達升級</h2><p>不新增控件 · 主次分層 + 分差拉伸 + 兩時期分色</p></div>
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">MY ARCHIVE · 跨時期總覽</p><h1>你在兩個時期留下的記號</h1></div>
+      <p>收藏、逐曲評分與短評同時彙整自兩個時期的瀏覽器記錄，換頁也不會遺失。</p>
+    </div>
+
+    <div class="a-stats">
+      <div class="a-stat is-primary">
+        <strong>11 / 58</strong>
+        <span>已評曲目 · 檔案完成度 19%</span>
+        <div class="a-progress"><i></i></div>
+        <div class="a-primary-foot"><span>再評 47 首即可完成</span><a href="#">繼續打分 →</a></div>
+      </div>
+      <div class="a-stat is-done"><strong>5 / 5</strong><span>收藏專輯</span></div>
+      <div class="a-stat"><strong>2 / 5</strong><span>已評專輯</span></div>
+      <div class="a-stat"><strong>8.35</strong><span>已評專輯均分</span></div>
+      <div class="a-stat"><strong>1</strong><span>BEST NEW</span></div>
+    </div>
+
+    <p class="subhead">COLLECTION · 已收藏專輯</p>
+    <div class="archive-chips">
+      <a class="archive-chip" href="#"><img src="../第一张.jpg" alt=""><span><b>My Life Will...</b><small>張懸時期 · 2006</small></span></a>
+      <a class="archive-chip" href="#"><img src="../第二张.jpg" alt=""><span><b>親愛的…我還不知道</b><small>張懸時期 · 2007</small></span></a>
+      <a class="archive-chip" href="#"><img src="../第三张.jpg" alt=""><span><b>城市</b><small>張懸時期 · 2009 · 8.4</small></span></a>
+      <a class="archive-chip" href="#"><img src="../第四张.jpg" alt=""><span><b>神的遊戲</b><small>張懸時期 · 2012</small></span></a>
+      <a class="archive-chip is-ap" href="#"><img src="../安溥时期第一张.jpg" alt=""><span><b>9522</b><small>安溥時期 · 2022 · 8.3</small></span></a>
+    </div>
+
+    <p class="subhead">TOP TRACKS · 我的跨時期 Top 10</p>
+    <ol class="top-list">
+      <li class="top-row is-top3"><span class="top-rank">01</span><div class="top-copy"><strong>關於我愛你<span class="note-badge">有短評</span></strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:100%"></i></div><span class="top-score">9.1</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-top3"><span class="top-rank">02</span><div class="top-copy"><strong>Beautiful Woman</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:92.3%"></i></div><span class="top-score">9.0</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-top3"><span class="top-rank">03</span><div class="top-copy"><strong>城市</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:84.6%"></i></div><span class="top-score">8.9</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">04</span><div class="top-copy"><strong>Love, New Year.</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:69.2%"></i></div><span class="top-score">8.7</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">05</span><div class="top-copy"><strong>南國的孩子</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:61.5%"></i></div><span class="top-score">8.6</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">06</span><div class="top-copy"><strong>巷口</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:53.8%"></i></div><span class="top-score">8.5</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">07</span><div class="top-copy"><strong>idiot<span class="note-badge">有短評</span></strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:46.2%"></i></div><span class="top-score">8.4</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">08</span><div class="top-copy"><strong>train to heaven</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:38.5%"></i></div><span class="top-score">8.3</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">09</span><div class="top-copy"><strong>深夜，you were on my mind</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:30.8%"></i></div><span class="top-score">8.1</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">10</span><div class="top-copy"><strong>島嶼雲煙</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:25%"></i></div><span class="top-score">8.0</span><span class="top-arrow">→</span></li>
+    </ol>
+  </section>
+</div>
+
+<!-- ============ 方案 B ============ -->
+<div class="wrap" id="optB">
+  <div class="option-label"><span>OPTION B</span><h2>凸顯「四 + 一」結構</h2><p>統計改兩時期並置 · 收藏按時期分組</p></div>
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">MY ARCHIVE · 跨時期總覽</p><h1>你在兩個時期留下的記號</h1></div>
+      <p>收藏、逐曲評分與短評同時彙整自兩個時期的瀏覽器記錄，換頁也不會遺失。</p>
+    </div>
+
+    <div class="b-periods">
+      <div class="b-panel">
+        <div class="b-panel-head"><h3>張懸時期</h3><em>2006 — 2012 · 04 ALBUMS</em></div>
+        <div class="b-numbers">
+          <div><strong>4 / 4</strong><span>收藏專輯</span></div>
+          <div><strong>1 / 4</strong><span>已評專輯</span></div>
+          <div><strong>8.40</strong><span>專輯均分</span></div>
+        </div>
+        <div class="b-progress-label"><span>已評曲目</span><span>8 / 42 · 19%</span></div>
+        <div class="b-progress"><i style="width:19%"></i></div>
+      </div>
+      <div class="b-panel is-ap">
+        <div class="b-panel-head"><h3>安溥時期</h3><em>2022 · 01 ALBUM</em></div>
+        <div class="b-numbers">
+          <div><strong>1 / 1</strong><span>收藏專輯</span></div>
+          <div><strong>1 / 1</strong><span>已評專輯</span></div>
+          <div><strong>8.30</strong><span>專輯均分</span></div>
+        </div>
+        <div class="b-progress-label"><span>已評曲目</span><span>3 / 16 · 19%</span></div>
+        <div class="b-progress"><i style="width:19%"></i></div>
+      </div>
+    </div>
+
+    <p class="subhead">COLLECTION · 已收藏專輯</p>
+    <div class="b-group">
+      <p class="b-group-label">張懸 · 04</p>
+      <div class="archive-chips">
+        <a class="archive-chip" href="#"><img src="../第一张.jpg" alt=""><span><b>My Life Will...</b><small>2006 <i class="state-tag is-unrated">未評</i></small></span></a>
+        <a class="archive-chip" href="#"><img src="../第二张.jpg" alt=""><span><b>親愛的…我還不知道</b><small>2007 <i class="state-tag is-unrated">未評</i></small></span></a>
+        <a class="archive-chip" href="#"><img src="../第三张.jpg" alt=""><span><b>城市</b><small>2009 · 8.4 <i class="state-tag is-rated">已評</i></small></span></a>
+        <a class="archive-chip" href="#"><img src="../第四张.jpg" alt=""><span><b>神的遊戲</b><small>2012 <i class="state-tag is-unrated">未評</i></small></span></a>
+      </div>
+    </div>
+    <div class="b-group">
+      <p class="b-group-label is-ap">安溥 · 01</p>
+      <div class="archive-chips">
+        <a class="archive-chip is-ap" href="#"><img src="../安溥时期第一张.jpg" alt=""><span><b>9522</b><small>2022 · 8.3 <i class="state-tag is-ap">已評</i></small></span></a>
+      </div>
+    </div>
+
+    <p class="subhead">TOP TRACKS · 我的跨時期 Top 10</p>
+    <ol class="top-list">
+      <li class="top-row is-top3"><span class="top-rank">01</span><div class="top-copy"><strong>關於我愛你</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:100%"></i></div><span class="top-score">9.1</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-top3"><span class="top-rank">02</span><div class="top-copy"><strong>Beautiful Woman</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:92.3%"></i></div><span class="top-score">9.0</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-top3"><span class="top-rank">03</span><div class="top-copy"><strong>城市</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:84.6%"></i></div><span class="top-score">8.9</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">04</span><div class="top-copy"><strong>Love, New Year.</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:69.2%"></i></div><span class="top-score">8.7</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">05</span><div class="top-copy"><strong>南國的孩子</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:61.5%"></i></div><span class="top-score">8.6</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">06</span><div class="top-copy"><strong>巷口</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:53.8%"></i></div><span class="top-score">8.5</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">07</span><div class="top-copy"><strong>idiot</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:46.2%"></i></div><span class="top-score">8.4</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">08</span><div class="top-copy"><strong>train to heaven</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:38.5%"></i></div><span class="top-score">8.3</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">09</span><div class="top-copy"><strong>深夜，you were on my mind</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:30.8%"></i></div><span class="top-score">8.1</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">10</span><div class="top-copy"><strong>島嶼雲煙</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:25%"></i></div><span class="top-score">8.0</span><span class="top-arrow">→</span></li>
+    </ol>
+  </section>
+</div>
+
+<!-- ============ 方案 C ============ -->
+<div class="wrap" id="optC">
+  <div class="option-label"><span>OPTION C</span><h2>交互與閉環</h2><p>榜單篩選 + 行內預覽 + 短評聯動 + 行動入口</p></div>
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">MY ARCHIVE · 跨時期總覽</p><h1>你在兩個時期留下的記號</h1></div>
+      <p>收藏、逐曲評分與短評同時彙整自兩個時期的瀏覽器記錄，換頁也不會遺失。</p>
+    </div>
+
+    <div class="a-stats">
+      <div class="a-stat is-primary">
+        <strong>11 / 58</strong>
+        <span>已評曲目 · 檔案完成度 19%</span>
+        <div class="a-progress"><i></i></div>
+        <div class="a-primary-foot"><span>再評 47 首即可完成</span><a href="#">繼續打分 →</a></div>
+      </div>
+      <div class="a-stat is-done"><strong>5 / 5</strong><span>收藏專輯</span></div>
+      <div class="a-stat"><strong>2 / 5</strong><span>已評專輯</span></div>
+      <div class="a-stat"><strong>8.35</strong><span>已評專輯均分</span></div>
+      <div class="a-stat"><strong>1</strong><span>BEST NEW</span></div>
+    </div>
+
+    <p class="subhead">COLLECTION · 已收藏專輯</p>
+    <div class="archive-chips">
+      <a class="archive-chip" href="#"><img src="../第一张.jpg" alt=""><span><b>My Life Will...</b><small>張懸時期 · 2006 <i class="state-tag is-unrated">未評</i></small></span></a>
+      <a class="archive-chip" href="#"><img src="../第二张.jpg" alt=""><span><b>親愛的…我還不知道</b><small>張懸時期 · 2007 <i class="state-tag is-unrated">未評</i></small></span></a>
+      <a class="archive-chip" href="#"><img src="../第三张.jpg" alt=""><span><b>城市</b><small>張懸時期 · 2009 · 8.4 <i class="state-tag is-rated">已評</i></small></span></a>
+      <a class="archive-chip" href="#"><img src="../第四张.jpg" alt=""><span><b>神的遊戲</b><small>張懸時期 · 2012 <i class="state-tag is-unrated">未評</i></small></span></a>
+      <a class="archive-chip is-ap" href="#"><img src="../安溥时期第一张.jpg" alt=""><span><b>9522</b><small>安溥時期 · 2022 · 8.3 <i class="state-tag is-ap">已評</i></small></span></a>
+    </div>
+
+    <p class="subhead">TOP TRACKS · 我的跨時期 Top 10</p>
+    <div class="c-toolbar">
+      <div class="c-tabs">
+        <button class="active" type="button">雙時期</button>
+        <button type="button">僅張懸</button>
+        <button type="button" class="is-ap">僅安溥</button>
+      </div>
+      <a class="c-cta" href="#">生成我的檔案海報 →</a>
+      <span class="c-hint">點曲目直達評分 · 有短評者標記 ✎</span>
+    </div>
+    <ol class="top-list">
+      <li class="top-row is-top3"><span class="top-rank">01</span><div class="top-copy"><strong>關於我愛你<span class="note-badge">✎ 短評</span></strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:100%"></i></div><span class="top-score">9.1</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-top3"><span class="top-rank">02</span><div class="top-copy"><strong>Beautiful Woman</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:92.3%"></i></div><span class="top-score">9.0</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-top3"><span class="top-rank">03</span><div class="top-copy"><strong>城市</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:84.6%"></i></div><span class="top-score">8.9</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">04</span><div class="top-copy"><strong>Love, New Year.</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:69.2%"></i></div><span class="top-score">8.7</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">05</span><div class="top-copy"><strong>南國的孩子</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:61.5%"></i></div><span class="top-score">8.6</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">06</span><div class="top-copy"><strong>巷口</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:53.8%"></i></div><span class="top-score">8.5</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">07</span><div class="top-copy"><strong>idiot<span class="note-badge">✎ 短評</span></strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:46.2%"></i></div><span class="top-score">8.4</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">08</span><div class="top-copy"><strong>train to heaven</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:38.5%"></i></div><span class="top-score">8.3</span><span class="top-arrow">→</span></li>
+      <li class="top-row is-ap"><span class="top-rank">09</span><div class="top-copy"><strong>深夜，you were on my mind</strong><small><i class="period-dot is-ap"></i>《9522》 · 安溥時期</small></div><div class="top-bar"><i style="width:30.8%"></i></div><span class="top-score">8.1</span><span class="top-arrow">→</span></li>
+      <li class="top-row"><span class="top-rank">10</span><div class="top-copy"><strong>島嶼雲煙</strong><small><i class="period-dot"></i>《城市》 · 張懸時期</small></div><div class="top-bar"><i style="width:25%"></i></div><span class="top-score">8.0</span><span class="top-arrow">→</span></li>
+    </ol>
+
+    <p class="subhead">REVIEWS · 短評牆（與榜單聯動）</p>
+    <div class="c-comment-preview">
+      <div class="c-comment"><img src="../第三张.jpg" alt=""><div><span>《城市》 · 關於我愛你 · 張懸時期</span><p>「關於我愛你」總是聽得像一封沒寄出的信，安靜卻把所有力氣都放進去了。</p></div></div>
+      <div class="c-comment is-ap"><img src="../安溥时期第一张.jpg" alt=""><div><span>《9522》 · idiot · 安溥時期</span><p>拼貼與時間膠囊，開場就讓人知道這不是一張要被急著讀完的專輯。</p></div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

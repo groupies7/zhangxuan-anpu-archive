@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>張懸時期｜雙時期檔案</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body data-period="zhangxuan">
+  <header class="header">
+    <nav class="nav" aria-label="主導覽">
+      <a class="logo" href="zhangxuan.html"><span class="en">ZHANG XUAN</span><span class="cn">張懸時期</span></a>
+      <div class="nav-links">
+        <a href="#home">首頁</a>
+        <a href="#works">專輯資訊</a>
+        <a href="#works" data-nav-view="ratings">評分榜</a>
+        <a href="#discover">曲目發現</a>
+        <a href="compare.html">時期對照</a>
+        <a class="period-toggle" href="anpu.html" aria-label="一鍵切換至安溥時期" title="切換至安溥時期">
+          <span class="switch-label is-current">張懸時期</span>
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span class="switch-label">安溥時期</span>
+        </a>
+        <button class="lang-toggle" type="button" data-action="toggle-language" aria-label="切換繁體與簡體" title="切換繁體／簡體">繁</button>
+        <a href="#footer">版權資訊</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">張懸時期</p>
+
+      <h1 class="hero-title">張懸</h1>
+      <p class="intro">從 Live 酒館到城市現場，再到關於命運的提問。2006 至 2012 年，四張錄音室專輯，收錄她以「張懸」之名留下的完整創作脈絡。</p>
+
+      <div class="stats" aria-label="作品統計">
+        <div><strong id="statWorks">04</strong><span>音樂作品</span></div>
+        <div><strong id="statAlbums">04</strong><span>專輯</span></div>
+        <div><strong id="statRange">2006-2012</strong><span>發行跨度</span></div>
+      </div>
+    </section>
+
+    <section class="works" id="works">
+      <div class="heading">
+        <p class="eyebrow">ARCHIVE</p>
+
+        <h2 class="section-title">四張專輯，一段張懸</h2>
+        <p class="section-desc">依發行年份排列。每張卡片可展開完整曲目、背景故事與關鍵詞，也能逐首評分。</p>
+
+        <div class="view-switch" role="group" aria-label="作品展示方式">
+          <button class="view-button active" type="button" data-view="grid" aria-pressed="true">卡片</button>
+          <button class="view-button" type="button" data-view="timeline" aria-pressed="false">時間線</button>
+          <button class="view-button" type="button" data-view="ratings" aria-pressed="false">評分榜</button>
+        </div>
+      </div>
+
+      <form class="toolbar" id="filterForm" role="search">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜尋作品名稱、關鍵詞或曲目" aria-label="搜尋作品名稱、關鍵詞或曲目" autocomplete="off">
+        </label>
+
+        <div class="toolbar-actions">
+          <div class="filters" id="filters" role="group" aria-label="作品篩選">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter" type="button" data-filter="album" aria-pressed="false">專輯</button>
+            <button class="filter" type="button" data-filter="favorites" aria-pressed="false">♥ 收藏 <span id="favCount">0</span></button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result-row">
+        <p class="count" id="resultCount" aria-live="polite"></p>
+        <button class="clear-favorites" id="clearFavorites" type="button" hidden>清空收藏</button>
+      </div>
+
+      <div class="grid" id="workGrid"></div>
+
+      <div class="timeline-view" id="timelineView" hidden>
+        <ol class="timeline" id="timeline" aria-label="作品時間線"></ol>
+      </div>
+
+      <div class="ratings-view" id="ratingsView" hidden>
+        <div class="ratings-overview">
+          <div class="ratings-overview-copy">
+            <p class="eyebrow">ALBUM RATINGS</p>
+            <h3>作品評分</h3>
+            <p>給作品逐首打分，作品分會自動按曲目平均分計算。所有評分僅儲存於目前瀏覽器。</p>
+          </div>
+          <div class="ratings-stats" aria-live="polite">
+            <div><strong id="ratingsAverage">—</strong><span>平均分</span></div>
+            <div><strong id="ratingsRated">0 / 0</strong><span>已評分</span></div>
+            <div><strong id="ratingsTop">—</strong><span>最高分</span></div>
+          </div>
+        </div>
+        <div class="ratings-viz" id="ratingsViz"></div>
+        <div class="ratings-list" id="ratingsList"></div>
+      </div>
+    </section>
+    <section class="discover" id="discover" aria-labelledby="discoverTitle">
+      <div class="discover-head">
+        <p class="eyebrow">DISCOVER · 曲目發現</p>
+        <h2 id="discoverTitle">從 42 首裡，抽一首</h2>
+        <p>預設只抽本期曲目；切換「雙時期」即可跨兩個時期抽歌，也能把聽過的曲目排成自己的榜單。</p>
+          <div class="discover-scope" role="group" aria-label="曲目範圍">
+            <button class="scope-btn active" type="button" data-scope="current" aria-pressed="true">僅本期</button>
+            <button class="scope-btn" type="button" data-scope="all" aria-pressed="false">雙時期</button>
+          </div>
+        <p class="shortcut-hint">快捷鍵：/ 搜尋 · 1–3 切換視圖 · R 抽一首 · Esc 關閉彈窗</p>
+      </div>
+      <div class="discover-grid">
+        <div class="discover-pick" id="randomPick"></div>
+        <div class="discover-top" id="topTracks"></div>
+      </div>
+    </section>
+
+    <section class="poster-studio" id="posterStudio" aria-labelledby="posterStudioTitle">
+      <div class="poster-studio-copy">
+        <p class="eyebrow">POSTER STUDIO</p>
+        <h2 id="posterStudioTitle">收藏海報</h2>
+        <p>從已收藏的專輯中選擇一張，生成一張可以儲存到本地的收藏海報。</p>
+      </div>
+      <div class="poster-studio-panel">
+        <label for="posterWorkSelect">選擇收藏專輯</label>
+        <select id="posterWorkSelect" aria-label="選擇要生成海報的收藏專輯"></select>
+        <button id="homePosterButton" type="button" disabled>請先收藏專輯</button>
+        <button class="dual-poster-btn" id="dualPosterBtn" type="button">生成雙時期合輯海報</button>
+        <p class="poster-studio-hint" id="posterStudioHint" aria-live="polite">還沒有收藏作品。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 作品背景故事弹窗 -->
+  <dialog class="dialog dialog--poster" id="storyDialog" aria-labelledby="dialogTitle">
+    <button class="close" id="closeDialog" type="button" aria-label="關閉">×</button>
+    <div class="dialog-poster-hero">
+      <p class="eyebrow" id="dialogChapter"></p>
+      <h2 class="dialog-title" id="dialogTitle"></h2>
+      <p class="dialog-meta" id="dialogMeta"></p>
+    </div>
+    <div class="dialog-poster-content">
+      <p class="dialog-concept" id="dialogConcept"></p>
+      <div class="dialog-actions">
+        <button class="review-action" id="dialogReview" type="button">開啟作品評分</button>
+        <button class="poster-action" id="dialogPoster" type="button" disabled>收藏後可生成海報</button>
+      </div>
+      <h3>背景故事</h3>
+      <p class="pending-block" id="dialogStory"></p>
+      <h3>關鍵詞</h3>
+      <div class="tags pending-block" id="dialogTags"></div>
+      <h3>完整曲目 <span class="dialog-track-count" id="dialogTrackCount"></span></h3>
+      <ul class="dialog-track-list pending-block" id="dialogTracks"></ul>
+    </div>
+  </dialog>
+
+  <!-- 评分弹窗：逐曲打分、平均分、短评、Best New -->
+  <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
+    <div class="review-shell">
+      <header class="review-topbar">
+        <button class="review-back" id="closeReviewDialog" type="button"><span aria-hidden="true">←</span> 返回</button>
+        <div class="review-brand" aria-hidden="true">
+          <span class="review-brand-en" id="reviewBrandEn">PERIOD ARCHIVE</span>
+          <span class="review-brand-cn">MY PITCHFORK</span>
+        </div>
+        <div class="review-topbar-meta" id="reviewTopbarMeta">LOCAL REVIEW</div>
+      </header>
+
+      <div class="review-paper">
+        <section class="review-album">
+          <div class="review-album-copy">
+            <p class="review-kicker" id="reviewKicker">ALBUM</p>
+            <h2 class="review-title" id="reviewTitle"></h2>
+            <p class="review-artist" id="reviewArtist"></p>
+            <p class="review-meta" id="reviewMeta"></p>
+            <p class="review-byline" id="reviewByline">By 未署名</p>
+          </div>
+
+          <div class="review-hero-side">
+            <div class="review-cover-box" id="reviewCoverBox">
+              <img class="review-cover" id="reviewCover" alt="" decoding="async">
+            </div>
+            <div class="review-score-display" id="reviewScoreDisplay">
+              <svg class="review-crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M5 33 2.5 11l15.5 8.5L32 4l14 15.5L61.5 11 59 33H5Zm3.5-6h47l-1.4-13.2-13.6 7.4L32 9.5 23.5 21.2 9.9 13.8 8.5 27Z"/><path d="M8 35h48v4H8z"/></svg>
+              <span class="review-score" id="reviewAlbumScore" aria-live="polite">0.0</span>
+              <p class="review-bestnew-label">BEST NEW MUSIC</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="review-options">
+          <div class="review-toolbar">
+            <label class="review-author-field" for="reviewAuthorInput">
+              <span>AUTHOR</span>
+              <input id="reviewAuthorInput" type="text" maxlength="40" placeholder="你的署名（留空顯示為未署名）" autocomplete="off">
+            </label>
+            <p class="review-save-status" id="reviewSaveStatus" aria-live="polite">評分會自動儲存在目前瀏覽器。</p>
+          </div>
+
+          <div class="review-buttons">
+            <button class="review-btn" id="reviewSharePosterBtn" type="button">生成評分海報</button>
+            <button class="review-btn" id="reviewCopyBtn" type="button">複製分享文案</button>
+            <button class="review-btn review-btn--primary" id="reviewSaveBtn" type="button">儲存評分</button>
+          </div>
+
+          <section class="review-panel">
+            <div class="review-panel-head">
+              <div>
+                <p class="review-section-kicker">TRACK SCORES</p>
+                <h3>曲目評分</h3>
+              </div>
+              <div class="review-panel-head-side">
+                <p class="review-progress" id="reviewProgress">已評 0 / 0 首</p>
+                <button class="review-bestnew-toggle" id="reviewBestNewToggle" type="button" aria-pressed="false" title="標記 Best New Music">
+                  <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M5 33 2.5 11l15.5 8.5L32 4l14 15.5L61.5 11 59 33H5Zm3.5-6h47l-1.4-13.2-13.6 7.4L32 9.5 23.5 21.2 9.9 13.8 8.5 27Z"/><path d="M8 35h48v4H8z"/></svg>
+                  <span>BEST NEW</span>
+                </button>
+              </div>
+            </div>
+            <p class="review-hint">拖動滑桿或輸入 0.1–10.0，作品分取已評分曲目的平均分並保留一位小數。未填寫曲目時使用佔位曲目。</p>
+            <div class="review-track-list" id="reviewTrackList"></div>
+          </section>
+
+          <section class="review-panel review-comment-panel">
+            <div class="review-panel-head">
+              <div>
+                <p class="review-section-kicker">REVIEW</p>
+                <h3>短評</h3>
+              </div>
+              <p class="review-char-count" id="reviewCharCount">0 / 500</p>
+            </div>
+            <textarea id="reviewCommentInput" rows="6" maxlength="500" placeholder="寫下這張作品帶給你的感受……"></textarea>
+            <div class="review-panel-foot">
+              <p class="review-summary" id="reviewSummaryLine">還沒有評分，先從一首曲目開始吧。</p>
+              <button class="review-text-btn" id="reviewResetBtn" type="button">清空這份評分</button>
+            </div>
+          </section>
+        </div>
+
+        <footer class="review-footnote">
+          <p>Pitchfork 風格個人評分頁 · 沿用舊作業的評分布局與平均分規則</p>
+          <p>評分僅儲存於目前瀏覽器，不會上傳到伺服器。</p>
+        </footer>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="poster-dialog" id="posterDialog" aria-labelledby="posterDialogTitle">
+    <button class="close" id="closePosterDialog" type="button" aria-label="關閉海報">×</button>
+    <div class="poster-dialog-content">
+      <p class="eyebrow" id="posterDialogEyebrow">PERIOD ARCHIVE</p>
+      <h2 id="posterDialogTitle">收藏海報</h2>
+      <p class="poster-status" id="posterStatus" aria-live="polite"></p>
+      <div class="poster-preview-wrap">
+        <img id="posterPreview" alt="收藏專輯海報">
+      </div>
+      <div class="poster-actions">
+        <button id="downloadPoster" type="button" disabled>下載海報</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer" id="footer">
+    <p>張懸時期</p>
+    <p>版權所有：Groupies</p>
+    <p>非官方網站，僅供課程學習與交流，內容以官方發布為準。</p>
+  </footer>
+
+  <script src="archive-data.js"></script>
+  <script src="poster-data.js"></script>
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
+
