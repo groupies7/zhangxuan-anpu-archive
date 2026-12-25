@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>張懸與安溥 · 雙時期檔案</title>
+  <meta name="description" content="從張懸到安溥，兩個名字、五張錄音室專輯、一條時間線。">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .index-hero { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; padding: 96px 0 40px; }
+    .index-hero h1 { margin: 0; font-family: "STSong", "华文宋体", "SimSun", serif; font-size: clamp(48px, 9vw, 112px); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; }
+    .index-hero h1 span { color: var(--accent); }
+    .index-lead { max-width: 680px; margin: 26px 0 0; color: #d8ccc2; font-size: 18px; }
+    .index-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: min(calc(100% - 40px), var(--max)); margin: 36px auto 100px; }
+    .index-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 248, 240, 0.04); text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }
+    .index-card:hover { transform: translateY(-5px); border-color: var(--accent); background: rgba(var(--accent-rgb), 0.08); }
+    .index-card-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1a1615; }
+    .index-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; transition: transform 0.45s ease; }
+    .index-card:hover .index-card-media img { transform: scale(1.05); }
+    .index-card-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 24px 24px 26px; }
+    .index-card-body .eyebrow { margin: 0; }
+    .index-card-body h2 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: 0.04em; }
+    .index-card-body p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .index-card-foot { margin-top: auto; padding-top: 16px; color: var(--accent); font-size: 13px; letter-spacing: 0.08em; }
+    @media (max-width: 860px) { .index-grid { grid-template-columns: 1fr; } .index-hero { padding-top: 64px; } }
+  </style>
+</head>
+<body data-period="index">
+  <header class="header">
+    <nav class="nav" aria-label="主導覽">
+      <a class="logo" href="index.html"><span class="en">ARCHIVE</span><span class="cn">雙時期檔案</span></a>
+      <div class="nav-links">
+        <a href="zhangxuan.html">張懸時期</a>
+        <a href="anpu.html">安溥時期</a>
+        <a href="compare.html">時期對照</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="index-hero">
+      <p class="eyebrow">2006 → 2022 · TWO NAMES, ONE ARC</p>
+      <h1>張懸 <span>與</span> 安溥</h1>
+      <p class="index-lead">從「張懸」的四張錄音室專輯，到「安溥」的《9522》。兩個名字、一條時間線，收錄專輯資料、逐曲評分、短評與個人檔案海報。</p>
+    </section>
+
+    <section class="index-grid" aria-label="展間入口">
+      <a class="index-card" href="zhangxuan.html">
+        <div class="index-card-media"><img src="第一张.jpg" alt="張懸時期《My Life Will...》專輯封面"></div>
+        <div class="index-card-body">
+          <p class="eyebrow">2006 — 2012 · 04 ALBUMS</p>
+          <h2>張懸時期</h2>
+          <p>《My Life Will...》《親愛的…我還不知道》《城市》《神的遊戲》，從木吉他與城市出發的四張作品。</p>
+          <span class="index-card-foot">進入展間 →</span>
+        </div>
+      </a>
+      <a class="index-card" href="anpu.html">
+        <div class="index-card-media"><img src="安溥时期第一张.jpg" alt="安溥時期《9522》專輯封面"></div>
+        <div class="index-card-body">
+          <p class="eyebrow">2022 · 01 ALBUM</p>
+          <h2>安溥時期</h2>
+          <p>《9522》：拼貼、電子與時間膠囊，唯一檔案的細讀、曲目與創作脈絡。</p>
+          <span class="index-card-foot">進入展間 →</span>
+        </div>
+      </a>
+      <a class="index-card" href="compare.html">
+        <div class="index-card-media"><img src="第三张.jpg" alt="雙時期對照 ·《城市》專輯封面"></div>
+        <div class="index-card-body">
+          <p class="eyebrow">CHRONOLOGY · 05 WORKS</p>
+          <h2>時期對照</h2>
+          <p>把兩個展間放到同一條時間軸上，查看時光軸、跨時期收藏與檔案備份。</p>
+          <span class="index-card-foot">查看對照 →</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <p>張懸與安溥 · 雙時期檔案 — 粉絲向非商業檔案頁，僅供學習與展示。</p>
+    </div>
+  </footer>
+</body>
+</html>
