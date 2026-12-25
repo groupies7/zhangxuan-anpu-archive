@@ -98,7 +98,7 @@ const anpuWorks = [
       { title: "深夜，you were on my mind", duration: "6:34" },
       { title: "這世界如此美好", duration: "3:33" },
       { title: "deserts ride", duration: "4:06" },
-      { title: "女之詩", duration: "3:54" },
+      { title: "女仞之詩", duration: "3:54" },
       { title: "不識相", duration: "3:10" },
       { title: "沒有寄的信", duration: "6:16" },
       { title: "最好的時光", duration: "3:58" },
