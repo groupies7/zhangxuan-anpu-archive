@@ -681,15 +681,6 @@
     if (!pickBox || !topBox) return;
     const pool = trackPool();
     setDiscoverCopy("#discoverTitle", `從 ${pool.length} 首裡，抽一首`);
-    const desc = $("#discover .discover-head > p:not(.eyebrow)");
-    if (desc) {
-      const descText = discoverScope === "all"
-        ? "跨時期的曲目池：隨機抽一首、看看今日之選，或把聽過的曲目排成自己的榜單。"
-        : "預設只抽本期曲目；切換「雙時期」即可跨兩個時期抽歌，也能把聽過的曲目排成自己的榜單。";
-      desc.textContent = descText;
-      const node = desc.firstChild;
-      if (node && node.nodeType === Node.TEXT_NODE) originalText.set(node, descText);
-    }
     if (!pool.length) {
       pickBox.innerHTML = `<div class="pick-empty">${L("暂无曲目", "暫無曲目")}</div>`;
       topBox.innerHTML = "";
