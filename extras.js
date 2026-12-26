@@ -830,13 +830,13 @@
     canvas.width = width; canvas.height = height;
     const ctx = canvas.getContext("2d");
     const bg = ctx.createLinearGradient(0, 0, width, height);
-    bg.addColorStop(0, "#181311"); bg.addColorStop(0.55, "#120e11"); bg.addColorStop(1, "#1d1418");
+    bg.addColorStop(0, "#181311"); bg.addColorStop(0.55, "#161419"); bg.addColorStop(1, "#1b1a21");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
     ctx.save();
-    ctx.globalAlpha = 0.18;
+    ctx.globalAlpha = 0.14;
     ctx.fillStyle = "#d9b18a";
     ctx.beginPath(); ctx.arc(940, 130, 260, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#e23b26";
+    ctx.fillStyle = "#c49d9d";
     ctx.beginPath(); ctx.arc(120, 1360, 240, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     ctx.strokeStyle = "rgba(244,237,229,0.16)"; ctx.lineWidth = 2;
@@ -875,7 +875,7 @@
       ctx.font = '700 18px ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.fillText(work.date, x + cardW / 2, y + cardH + 30);
-      ctx.fillStyle = "#9f9187";
+      ctx.fillStyle = periodOfWork(work) === "anpu" ? "#c49d9d" : "#9f9187";
       ctx.font = '400 14px "Noto Sans SC", sans-serif';
       ctx.fillText(periodOfWork(work) === "anpu" ? "ANPU" : "ZX", x + cardW / 2, y + cardH + 52);
       ctx.textAlign = "left";
@@ -894,7 +894,7 @@
       const x = 90 + index * 228;
       ctx.strokeStyle = "rgba(244,237,229,0.16)"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, 580); ctx.lineTo(x + 196, 580); ctx.stroke();
-      ctx.fillStyle = index === 2 ? "#e23b26" : "#f4ede5";
+      ctx.fillStyle = index === 2 ? "#c49d9d" : "#f4ede5";
       ctx.font = '600 38px Georgia, serif';
       ctx.fillText(value, x, 644);
       ctx.fillStyle = "#a99b91";
@@ -915,7 +915,7 @@
     const names = [["張懸時期", "My Life Will... / 親愛的…我還不知道 / 城市 / 神的遊戲"], ["安溥時期", "9522"]];
     names.forEach(([heading, detail], index) => {
       const yy = 1010 + index * 118;
-      ctx.fillStyle = index === 0 ? "#d9b18a" : "#e23b26";
+      ctx.fillStyle = index === 0 ? "#d9b18a" : "#c49d9d";
       ctx.font = '700 20px ui-monospace, monospace';
       ctx.fillText(index === 0 ? "01 · ZHANG XUAN · 2006—2012" : "02 · ANPU · 2022", 90, yy);
       ctx.fillStyle = "#f4ede5";

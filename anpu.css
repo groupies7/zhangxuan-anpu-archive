@@ -17,12 +17,27 @@ body[data-period="anpu"] {
   --en: Georgia, "Times New Roman", serif;
   color: var(--paper);
   font-family: var(--serif);
-  background:
-    radial-gradient(40rem 32rem at 80% 8%, rgba(196, 157, 157, .10), transparent 68%),
-    radial-gradient(34rem 28rem at 10% 46%, rgba(157, 179, 192, .08), transparent 68%),
-    radial-gradient(38rem 34rem at 92% 88%, rgba(173, 160, 189, .09), transparent 70%),
-    #1b1a21;
+  /* 安溥时期全站大背景：底色兜底；实际背景层见下方 ::before（水平镜像以让人物落在右侧亮区） */
+  background: #1b1a21;
   overflow-x: clip;
+}
+
+/* 《9522》时期黑白街景侧影（A2，2048×1365，无水印）：原图人物偏左，整体镜像后置于右侧浅遮罩区，
+   与左侧标题/正文的深遮罩形成呼应；固定视口层在移动端也不会出现 fixed 背景跳动。 */
+body[data-period="anpu"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(20, 19, 25, .06) 0%, rgba(20, 19, 25, .10) 42%, rgba(20, 19, 25, .84) 100%),
+    linear-gradient(180deg, rgba(20, 19, 25, .04) 0%, rgba(20, 19, 25, .14) 55%, rgba(20, 19, 25, .52) 100%),
+    radial-gradient(40rem 32rem at 20% 8%, rgba(196, 157, 157, .10), transparent 68%),
+    radial-gradient(34rem 28rem at 90% 46%, rgba(157, 179, 192, .08), transparent 68%),
+    radial-gradient(38rem 34rem at 8% 88%, rgba(173, 160, 189, .09), transparent 70%),
+    url("bg-anpu.jpg") center 30% / cover no-repeat;
+  transform: scaleX(-1);
 }
 
 body[data-period="anpu"] .eyebrow {

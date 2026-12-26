@@ -1,2 +1,5 @@
 .workbuddy/
 .DS_Store
+/bg-candidates/
+/bg-picker.html
+*.miora

@@ -83,7 +83,7 @@ const zhangxuanWorks = [
 
 const anpuWorks = [
   {
-    id: "ap-01", chapter: "01", image: "安溥时期第一张.jpg", title: "9522", date: "2022", type: "album", typeText: "錄音室專輯", color: "#e23b26", neteaseUrl: "https://music.163.com/#/album?id=153227407",
+    id: "ap-01", chapter: "01", image: "安溥时期第一张.jpg", title: "9522", date: "2022", type: "album", typeText: "錄音室專輯", color: "#c49d9d", neteaseUrl: "https://music.163.com/#/album?id=153227407",
     concept: "一張把電子、搖滾與流行縫進同一幅拼貼的作品：十六首曲目在 Indie Pop、Acoustic、Downtempo 與 Ballad 之間往返，連 1999 年的〈train to heaven〉原始人聲版本也被收進同一份時間膠囊。",
     story: "安溥以「安溥* = anpu*」之名於 2022 年發行的專輯《9522》。全輯收錄十六首曲目，風格橫跨 Electronic、Rock 與 Pop，並細分為 Indie Pop、Acoustic、Downtempo、Breaks、Ballad 與 Mandopop；從〈idiot〉、〈李小龍〉到〈深夜，you were on my mind〉、〈沒有寄的信〉，最後以 1999 年的〈train to heaven〉原始人聲版本作收，讓不同時間點的聲音在同一張專輯裡對話。",
     tags: ["Electronic", "Rock", "Pop", "Indie Pop", "Acoustic", "Downtempo", "Breaks", "Ballad", "Mandopop"],
