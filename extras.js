@@ -753,10 +753,24 @@
       });
     });
     const maxBucket = Math.max(1, ...buckets);
-    const tagCount = new Map();
-    works.forEach(work => (work.tags || []).forEach(tag => tagCount.set(tag, (tagCount.get(tag) || 0) + 1)));
-    const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
-    const maxTag = Math.max(1, ...tags.map(item => item[1]));
+    const lengths = [];
+    works.forEach(work => (work.tracks || []).forEach(track => {
+      const parts = String(track.duration || "").split(":").map(Number);
+      if (parts.length === 2 && parts.every(Number.isFinite)) lengths.push(parts[0] * 60 + parts[1]);
+    }));
+    const lengthGroups = [
+      { label: "< 3 分", match: s => s < 180 },
+      { label: "3–4 分", match: s => s >= 180 && s < 240 },
+      { label: "4–5 分", match: s => s >= 240 && s < 300 },
+      { label: "≥ 5 分", match: s => s >= 300 }
+    ].map(group => ({ label: group.label, count: lengths.filter(group.match).length }));
+    const maxLength = Math.max(1, ...lengthGroups.map(group => group.count));
+    const totalSec = lengths.reduce((sum, sec) => sum + sec, 0);
+    const fmtLen = sec => {
+      const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+      const pad = n => String(n).padStart(2, "0");
+      return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+    };
     const avgOf = period => {
       const scores = (period === "anpu" ? DATA.anpuWorks : DATA.zhangxuanWorks)
         .map(work => scoreOf(getReview(work))).filter(score => score !== null);
@@ -772,10 +786,11 @@
             <div class="viz-bar-row"><span>${labels[index]}</span><div class="viz-bar"><i style="width:${count / maxBucket * 100}%"></i></div><b>${count}</b></div>`).join("")}</div>
         </section>
         <section class="viz-card">
-          <p class="eyebrow">GENRE TAGS · ${L("風格標籤", "風格標籤")}</p>
-          <h4>${L("本期專輯最常出現的標籤", "本期專輯最常出現的標籤")}</h4>
-          <div class="viz-tags">${tags.length ? tags.map(([tag, count]) => `
-            <div class="viz-bar-row"><span>${esc(tag)}</span><div class="viz-bar"><i style="width:${count / maxTag * 100}%"></i></div><b>${count}</b></div>`).join("") : `<p class="viz-empty">—</p>`}</div>
+          <p class="eyebrow">TRACK LENGTH · ${L("曲目时长", "曲目時長")}</p>
+          <h4>${L("本期", "本期")} ${lengths.length} ${L("首曲目的时长落点", "首曲目的時長落點")}</h4>
+          <div class="viz-lengths">${lengthGroups.map(group => `
+            <div class="viz-bar-row"><span>${group.label}</span><div class="viz-bar"><i style="width:${group.count / maxLength * 100}%"></i></div><b>${group.count}</b></div>`).join("")}</div>
+          ${lengths.length ? `<p class="viz-foot">${L("总时长", "總時長")} ${fmtLen(totalSec)} · ${L("平均", "平均")} ${fmtLen(Math.round(totalSec / lengths.length))}</p>` : ""}
         </section>
         <section class="viz-card">
           <p class="eyebrow">PERIOD COMPARE · ${L("時期對比", "時期對比")}</p>

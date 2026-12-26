@@ -13,7 +13,7 @@
   line-height: 1; transition: background-color .2s, border-color .2s;
 }
 .lang-toggle:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), .18); }
-body[data-period="anpu"] .lang-toggle { border-color: rgba(227, 172, 72, .42); color: var(--gold); }
+body[data-period="anpu"] .lang-toggle { border-color: rgba(210, 190, 166, .34); color: var(--gold); }
 
 .dual-poster-btn {
   width: 100%; min-height: 44px; margin-top: 9px;
@@ -22,7 +22,7 @@ body[data-period="anpu"] .lang-toggle { border-color: rgba(227, 172, 72, .42); c
   font-size: 13px; font-weight: 700; transition: background-color .2s, border-color .2s;
 }
 .dual-poster-btn:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), .18); }
-body[data-period="anpu"] .dossier-actions .tool#dualPosterBtn { border-color: rgba(227, 172, 72, .45); color: var(--gold); }
+body[data-period="anpu"] .dossier-actions .tool#dualPosterBtn { border-color: rgba(210, 190, 166, .36); color: var(--gold); }
 
 /* ---------- 曲目发现 ---------- */
 .discover { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; padding: 0 0 96px; }
@@ -74,13 +74,14 @@ body[data-period="anpu"] .discover { width: auto; padding: 88px 0 20px; }
 .viz-card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 248, 240, .04); }
 .viz-card h4 { margin: 0 0 16px; font-size: 15px; font-weight: 500; }
 .viz-card .eyebrow { font-size: 10px; }
-.viz-bars, .viz-tags { display: grid; gap: 9px; }
+.viz-bars, .viz-lengths { display: grid; gap: 9px; }
 .viz-bar-row { display: grid; grid-template-columns: minmax(52px, 96px) minmax(0, 1fr) 24px; gap: 9px; align-items: center; font-size: 12px; }
 .viz-bar-row > span { color: #d6cac0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .viz-bar-row > b { color: var(--muted); font: 700 11px ui-monospace, monospace; text-align: right; }
 .viz-bar { height: 6px; border-radius: 999px; background: rgba(244, 237, 229, .1); overflow: hidden; }
 .viz-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
 .viz-bar i.is-warm { background: #e23b26; }
+body[data-period="anpu"] .viz-bar i.is-warm { background: var(--vermilion); }
 .viz-compare { display: grid; gap: 16px; }
 .viz-compare > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline; font-size: 13px; }
 .viz-compare small { color: var(--muted); font-size: 11px; }
@@ -88,6 +89,7 @@ body[data-period="anpu"] .discover { width: auto; padding: 88px 0 20px; }
 .viz-compare .viz-bar { grid-column: 1 / -1; }
 .viz-link { display: inline-block; margin-top: 16px; color: var(--accent); font-size: 12px; text-decoration: none; }
 .viz-link:hover { text-decoration: underline; }
+.viz-foot { margin: 14px 0 0; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .02em; }
 .viz-empty { color: var(--muted); font-size: 12px; }
 
 /* ---------- 跨时期对照页 ---------- */

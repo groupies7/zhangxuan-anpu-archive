@@ -99,36 +99,19 @@
             <p class="eyebrow">THE SINGLE RECORD · 01/01</p>
             <h2>把唯一一張，讀到最細</h2>
           </div>
-          <p class="hint"></p>
+          <p class="hint">製作與參與名單</p>
         </div>
 
         <div class="reading-grid">
-          <div class="details">
-            <article class="detail">
-              <span class="idx">01</span>
-              <div class="crop c1"><img data-cover src="安溥时期第一张.jpg" alt="封面局部：朱紅撕紙"></div>
-              <div>
-                <h3>朱紅與金黃的撕邊</h3>
-                <p>大面積朱紅色塊與金色剪紙相互擠壓，邊緣保留手撕的毛邊，構成畫面最強烈的重量。</p>
-              </div>
-            </article>
-            <article class="detail">
-              <span class="idx">02</span>
-              <div class="crop c2"><img data-cover src="安溥时期第一张.jpg" alt="封面局部：手繪白線與圓旋"></div>
-              <div>
-                <h3>深藍裡的手繪線條</h3>
-                <p>墨藍與暗紫交疊的深處，白色手繪線與一圈圈旋渦狀筆觸穿梭其間，像被反覆改寫的筆記。</p>
-              </div>
-            </article>
-            <article class="detail">
-              <span class="idx">03</span>
-              <div class="crop c3"><img data-cover src="安溥时期第一张.jpg" alt="封面局部：9522 字樣"></div>
-              <div>
-                <h3>落在底部的 9522</h3>
-                <p>拼貼紙片之間浮出彩色數字，把整幅混亂的畫面收束成這張專輯可以指認的標記。</p>
-              </div>
-            </article>
-          </div>
+          <section class="credit-panel" data-credit-panel="left" aria-label="左欄名單">
+            <div class="credit-head">
+              <p class="eyebrow">CREDITS · 01</p>
+              <input class="credit-title" type="text" data-credit-title="left" value="製作人名單" aria-label="左欄名單標題" readonly>
+            </div>
+            <ol class="credit-list" data-credit-list="left">
+              <li><span class="no">01</span><input type="text" placeholder="填入姓名／職務" aria-label="左欄第 1 項"></li>
+            </ol>
+          </section>
 
           <aside class="dossier">
             <div class="kicker"><span>ARCHIVE CARD</span><span>NO. 01 / 01</span></div>
@@ -156,6 +139,16 @@
               <a class="tool" href="#tracklist">完整曲目 ↓</a>
             </div>
           </aside>
+
+          <section class="credit-panel" data-credit-panel="right" aria-label="右欄名單">
+            <div class="credit-head">
+              <p class="eyebrow">CREDITS · 02</p>
+              <input class="credit-title" type="text" data-credit-title="right" value="名單" aria-label="右欄名單標題" readonly>
+            </div>
+            <ol class="credit-list" data-credit-list="right">
+              <li><span class="no">01</span><input type="text" placeholder="填入姓名／職務" aria-label="右欄第 1 項"></li>
+            </ol>
+          </section>
         </div>
       </div>
     </section>
@@ -247,7 +240,6 @@
       <div class="toolbar-actions">
         <div class="filters" id="filters" role="group">
           <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button class="filter" type="button" data-filter="album" aria-pressed="false">專輯</button>
           <button class="filter" type="button" data-filter="favorites" aria-pressed="false">♥ 收藏 <span id="favCount">0</span></button>
         </div>
       </div>
@@ -429,6 +421,52 @@
         if (work && favorites.has(work.id)) generateFavoritePoster(work);
       });
       syncSoloActions();
+    })();
+
+    // 檔案卡兩側名單：只保留已填寫的條目，移除多餘空白列
+    (function () {
+      var KEY = "anpu-credit-lists-v1";
+      var titles = Array.prototype.slice.call(document.querySelectorAll("[data-credit-title]"));
+      var lists = Array.prototype.slice.call(document.querySelectorAll("[data-credit-list]"));
+      if (!lists.length) return;
+      var data;
+      try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+      if (!data || typeof data !== "object") data = {};
+
+      titles.forEach(function (el) {
+        var side = el.getAttribute("data-credit-title");
+        var saved = data[side + "Title"];
+        var text = (el.value || (typeof saved === "string" ? saved : "")).trim();
+        if (!text) return;
+        var heading = document.createElement("h3");
+        heading.className = "credit-title-static";
+        heading.textContent = text;
+        el.parentNode.replaceChild(heading, el);
+      });
+
+      lists.forEach(function (ol) {
+        var side = ol.getAttribute("data-credit-list");
+        var saved = Array.isArray(data[side]) ? data[side] : [];
+        var values = Array.prototype.map.call(ol.querySelectorAll("input"), function (input) {
+          return input.value;
+        });
+        saved.forEach(function (v, i) { if (typeof v === "string") values[i] = v; });
+        var filled = values.map(function (v) { return String(v || "").trim(); })
+          .filter(function (v) { return v.length > 0; });
+        ol.innerHTML = "";
+        filled.forEach(function (text, i) {
+          var li = document.createElement("li");
+          var no = document.createElement("span");
+          no.className = "no";
+          no.textContent = i + 1 < 10 ? "0" + (i + 1) : String(i + 1);
+          var name = document.createElement("span");
+          name.className = "credit-name";
+          name.textContent = text;
+          li.appendChild(no);
+          li.appendChild(name);
+          ol.appendChild(li);
+        });
+      });
     })();
   </script>
 </body>

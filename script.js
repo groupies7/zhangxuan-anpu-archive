@@ -229,7 +229,7 @@ function updateStats() {
     if (!years.length) statRange.textContent = "—";
     else {
       const min = Math.min(...years), max = Math.max(...years);
-      statRange.textContent = min === max ? String(min) : `${min}—${String(max).slice(-2)}`;
+      statRange.textContent = min === max ? String(min) : `${min}-${max}`;
     }
   }
 }
@@ -238,7 +238,6 @@ function getFilteredWorks() {
   const keyword = searchInput.value.trim().toLowerCase();
   return works.filter(work => {
     if (currentFilter === "favorites" && !favorites.has(work.id)) return false;
-    if (currentFilter !== "all" && currentFilter !== "favorites" && work.type !== currentFilter) return false;
     if (!keyword) return true;
     const trackKeywords = getTrackItems(work).map(track => track.title).join(" ");
     return [work.title, work.date, work.typeText, work.concept, trackKeywords, ...(work.tags || [])].join(" ").toLowerCase().includes(keyword);
