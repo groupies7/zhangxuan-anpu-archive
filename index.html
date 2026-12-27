@@ -7,7 +7,7 @@
   <meta name="description" content="從張懸到安溥，兩個名字、五張錄音室專輯、一條時間線。">
   <link rel="stylesheet" href="style.css">
   <style>
-    .index-hero { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; padding: 96px 0 40px; }
+    .index-hero { position: relative; width: min(calc(100% - 40px), var(--max)); margin-inline: auto; padding: 96px 0 40px; }
     .index-hero h1 { margin: 0; font-family: "STSong", "华文宋体", "SimSun", serif; font-size: clamp(48px, 9vw, 112px); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; }
     .index-hero h1 span { color: var(--accent); }
     .index-lead { max-width: 680px; margin: 26px 0 0; color: #d8ccc2; font-size: 18px; }
@@ -22,7 +22,15 @@
     .index-card-body h2 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: 0.04em; }
     .index-card-body p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
     .index-card-foot { margin-top: auto; padding-top: 16px; color: var(--accent); font-size: 13px; letter-spacing: 0.08em; }
-    @media (max-width: 860px) { .index-grid { grid-template-columns: 1fr; } .index-hero { padding-top: 64px; } }
+    /* 主頁面右上角：配色與背景設計思路說明卡（文字可自行修改） */
+    .design-note { position: absolute; top: 96px; right: 0; width: min(300px, 32%); padding: 18px 20px; border: 1px solid rgba(var(--accent-rgb), 0.32); border-radius: 14px; background: rgba(26, 22, 21, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .design-note .eyebrow { margin-bottom: 8px; font-size: 11px; letter-spacing: 0.16em; }
+    .design-note p { margin: 0; color: #cfc2b7; font-size: 12px; line-height: 1.85; }
+    .design-note [contenteditable="true"] { cursor: text; }
+    .design-note [contenteditable="true"]:focus-visible { outline: 1px dashed var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .design-note-swatches { display: flex; gap: 6px; margin-top: 12px; }
+    .design-note-swatches i { width: 16px; height: 16px; border: 1px solid rgba(244, 237, 229, 0.24); border-radius: 50%; }
+    @media (max-width: 860px) { .index-grid { grid-template-columns: 1fr; } .index-hero { padding-top: 64px; } .design-note { position: static; width: auto; margin: 0 0 28px; padding: 16px 18px; } }
   </style>
 </head>
 <body data-period="index">
@@ -39,6 +47,14 @@
 
   <main>
     <section class="index-hero">
+      <!-- 配色與背景設計思路：修改下方 <p> 內的文字即可；也可在預覽中直接點擊文字編輯 -->
+      <aside class="design-note" aria-label="配色與背景設計思路">
+        <p class="eyebrow">DESIGN NOTE · 配色與背景</p>
+        <p contenteditable="true" spellcheck="false">以深棕黑 #100e0d 作全站底色，讓封面與文字像檔案紙般被托起；暖米金 #d9b18a 為唯一強調色，呼應張懸時期的木吉他與民謠溫度。張懸頁以黑白現場照鋪底並疊暗化漸層，安溥頁改用暖灰紫柔霧遮罩，壓低《9522》大紅的飽和度。背景一律模糊並降低亮度，確保前景文字始終清楚。</p>
+        <div class="design-note-swatches" aria-hidden="true">
+          <i style="background:#100e0d"></i><i style="background:#d9b18a"></i><i style="background:#c49d9d"></i>
+        </div>
+      </aside>
       <p class="eyebrow">2006 → 2022 · TWO NAMES, ONE ARC</p>
       <h1>張懸 <span>與</span> 安溥</h1>
       <p class="index-lead">從「張懸」的四張錄音室專輯，到「安溥」的《9522》。兩個名字、一條時間線，收錄專輯資料、逐曲評分、短評與個人檔案海報。</p>
@@ -46,7 +62,7 @@
 
     <section class="index-grid" aria-label="展間入口">
       <a class="index-card" href="zhangxuan.html">
-        <div class="index-card-media"><img src="第一张.jpg" alt="張懸時期《My Life Will...》專輯封面"></div>
+        <div class="index-card-media"><img src="张悬四张封面合集.jpg" alt="張懸時期四張專輯封面合集"></div>
         <div class="index-card-body">
           <p class="eyebrow">2006 — 2012 · 04 ALBUMS</p>
           <h2>張懸時期</h2>
@@ -64,7 +80,7 @@
         </div>
       </a>
       <a class="index-card" href="compare.html">
-        <div class="index-card-media"><img src="第三张.jpg" alt="雙時期對照 ·《城市》專輯封面"></div>
+        <div class="index-card-media"><img src="张悬与安溥双人照片.jpg" alt="張懸與安溥雙人照片對照"></div>
         <div class="index-card-body">
           <p class="eyebrow">CHRONOLOGY · 05 WORKS</p>
           <h2>時期對照</h2>

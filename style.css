@@ -398,8 +398,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .review-footnote p { margin: 0; }
 @keyframes rvScorePulse { 50% { transform: scale(1.06); } }
 
-/* 張懸時期打分頁：以當前專輯封面的模糊版為背景，全深色，不使用亮色紙面 */
-body[data-period="zhangxuan"] .review-dialog {
+/* 雙時期打分頁：以當前專輯封面的模糊版為背景，全深色，不使用亮色紙面
+   （張懸與安溥共用結構；安溥在下方覆寫為柔霧水彩配色） */
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-dialog {
   --rv-paper: rgba(18, 15, 14, 0.56);
   --rv-paper-bright: rgba(26, 22, 20, 0.62);
   --rv-ink: #f4ede5;
@@ -412,57 +413,94 @@ body[data-period="zhangxuan"] .review-dialog {
   background: #100e0d;
   color: var(--rv-ink);
 }
-body[data-period="zhangxuan"] .review-dialog::backdrop { background: rgba(8, 7, 6, 0.92); }
-body[data-period="zhangxuan"] .review-dialog::before {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-dialog::backdrop { background: rgba(8, 7, 6, 0.92); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-dialog::before {
   position: fixed; inset: 0; z-index: 0; content: ""; pointer-events: none;
   background: var(--review-cover, none) center / cover no-repeat;
   filter: blur(10px) saturate(0.95) brightness(0.85);
   transform: scale(1.04);
 }
-body[data-period="zhangxuan"] .review-dialog::after {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-dialog::after {
   position: fixed; inset: 0; z-index: 1; content: ""; pointer-events: none;
   background:
     linear-gradient(180deg, rgba(14, 11, 10, 0.64), rgba(14, 11, 10, 0.78) 52%, rgba(14, 11, 10, 0.84)),
     radial-gradient(circle at 82% 10%, rgba(var(--review-rgb, 200, 166, 143), 0.20), transparent 42rem);
 }
-body[data-period="zhangxuan"] .review-shell {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-shell {
   position: relative; z-index: 2; background: transparent;
   scrollbar-color: rgba(244, 237, 229, 0.3) transparent;
 }
-body[data-period="zhangxuan"] .review-topbar {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-topbar {
   background: rgba(16, 13, 12, 0.78);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
-body[data-period="zhangxuan"] .review-paper { background: transparent; color: var(--rv-ink); }
-body[data-period="zhangxuan"] .review-title:empty::before { background: rgba(244, 237, 229, 0.12); }
-body[data-period="zhangxuan"] .review-cover-box { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55); }
-body[data-period="zhangxuan"] .review-panel {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-paper { background: transparent; color: var(--rv-ink); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-title:empty::before { background: rgba(244, 237, 229, 0.12); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-cover-box { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-panel {
   background: rgba(28, 23, 21, 0.58);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
-body[data-period="zhangxuan"] .review-track:hover { background: rgba(244, 237, 229, 0.045); }
-body[data-period="zhangxuan"] .review-range::-webkit-slider-runnable-track {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-track:hover { background: rgba(244, 237, 229, 0.045); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-range::-webkit-slider-runnable-track {
   background: linear-gradient(to right, var(--rv-ink) 0 var(--fill), rgba(244, 237, 229, 0.2) var(--fill) 100%);
 }
-body[data-period="zhangxuan"] .review-range::-webkit-slider-thumb { background: #1c1715; }
-body[data-period="zhangxuan"] .review-range::-moz-range-track { background: rgba(244, 237, 229, 0.2); }
-body[data-period="zhangxuan"] .review-range::-moz-range-progress { background: var(--rv-ink); }
-body[data-period="zhangxuan"] .review-range::-moz-range-thumb { background: #1c1715; }
-body[data-period="zhangxuan"] .review-track.is-high .review-range::-webkit-slider-runnable-track {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-range::-webkit-slider-thumb { background: #1c1715; }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-range::-moz-range-track { background: rgba(244, 237, 229, 0.2); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-range::-moz-range-progress { background: var(--rv-ink); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-range::-moz-range-thumb { background: #1c1715; }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-track.is-high .review-range::-webkit-slider-runnable-track {
   background: linear-gradient(to right, var(--rv-red) 0 var(--fill), rgba(239, 90, 76, 0.24) var(--fill) 100%);
 }
-body[data-period="zhangxuan"] .review-track.is-high .review-range::-moz-range-progress { background: var(--rv-red); }
-body[data-period="zhangxuan"] .review-score-input { border-color: rgba(244, 237, 229, 0.38); color: var(--rv-ink-soft); }
-body[data-period="zhangxuan"] .review-score-input:hover,
-body[data-period="zhangxuan"] .review-score-input:focus,
-body[data-period="zhangxuan"] .review-track.has-score .review-score-input { border-color: var(--rv-ink); color: var(--rv-ink); }
-body[data-period="zhangxuan"] .review-track.is-high .review-score-input { border-color: var(--rv-red); color: var(--rv-red); }
-body[data-period="zhangxuan"] .review-comment-panel textarea {
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-track.is-high .review-range::-moz-range-progress { background: var(--rv-red); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-score-input { border-color: rgba(244, 237, 229, 0.38); color: var(--rv-ink-soft); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-score-input:hover,
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-score-input:focus,
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-track.has-score .review-score-input { border-color: var(--rv-ink); color: var(--rv-ink); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-track.is-high .review-score-input { border-color: var(--rv-red); color: var(--rv-red); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-comment-panel textarea {
   background: rgba(14, 12, 11, 0.56); color: var(--rv-ink); border-color: var(--rv-line-strong);
 }
-body[data-period="zhangxuan"] .review-comment-panel textarea::placeholder { color: var(--rv-ink-faint); }
-body[data-period="zhangxuan"] .review-btn:hover { background: rgba(244, 237, 229, 0.12); color: var(--rv-ink); }
-body[data-period="zhangxuan"] .review-btn--primary:hover { background: var(--rv-red-dark); color: #fff; }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-comment-panel textarea::placeholder { color: var(--rv-ink-faint); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-btn:hover { background: rgba(244, 237, 229, 0.12); color: var(--rv-ink); }
+:is(body[data-period="zhangxuan"], body[data-period="anpu"]) .review-btn--primary:hover { background: var(--rv-red-dark); color: #fff; }
+
+/* 安溥時期打分頁：《9522》封面模糊暗底 + 柔霧水彩遮罩，承接既有色票，避免大紅過剌眼 */
+body[data-period="anpu"] .review-dialog {
+  --rv-paper: rgba(27, 26, 33, 0.62);
+  --rv-paper-bright: rgba(38, 42, 56, 0.62);
+  --rv-ink: #e4dcd8;
+  --rv-ink-soft: #c2b9c1;
+  --rv-ink-faint: #938c98;
+  --rv-line: rgba(228, 220, 216, 0.14);
+  --rv-line-strong: rgba(228, 220, 216, 0.32);
+  --rv-red: #d6a0a0;
+  --rv-red-dark: #b98282;
+  background: #1b1a21;
+}
+body[data-period="anpu"] .review-dialog::before {
+  filter: blur(16px) saturate(0.52) brightness(0.72);
+}
+body[data-period="anpu"] .review-dialog::after {
+  background:
+    linear-gradient(180deg, rgba(20, 19, 25, 0.74), rgba(20, 19, 25, 0.84) 52%, rgba(20, 19, 25, 0.90)),
+    radial-gradient(circle at 82% 10%, rgba(196, 157, 157, 0.18), transparent 42rem),
+    radial-gradient(circle at 12% 82%, rgba(157, 179, 192, 0.12), transparent 36rem);
+}
+body[data-period="anpu"] .review-topbar {
+  background: rgba(27, 26, 33, 0.84);
+  border-bottom-color: rgba(228, 220, 216, 0.16);
+}
+body[data-period="anpu"] .review-panel { background: rgba(38, 42, 56, 0.58); }
+body[data-period="anpu"] .review-comment-panel textarea { background: rgba(27, 26, 33, 0.66); }
+body[data-period="anpu"] .review-range::-webkit-slider-thumb { background: #262a38; }
+body[data-period="anpu"] .review-range::-moz-range-thumb { background: #262a38; }
+body[data-period="anpu"] .review-track.is-high .review-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--rv-red) 0 var(--fill), rgba(196, 157, 157, 0.24) var(--fill) 100%);
+}
+body[data-period="anpu"] .review-btn--primary { border-color: var(--rv-red-dark); background: var(--rv-red-dark); }
+body[data-period="anpu"] .review-bestnew-toggle[aria-pressed="true"] { color: #1b1a21; }
+body[data-period="anpu"] .review-save-status.is-saved { color: #a5c79b; }
 body[data-period="zhangxuan"] .review-save-status.is-saved { color: #7fd39a; }
 body[data-period="zhangxuan"] .review-btn.is-saved { border-color: #2f8a55; background: #2f8a55; color: #fff; }
 body[data-period="zhangxuan"] .review-bestnew-toggle:hover { border-color: var(--rv-red); color: var(--rv-red); }

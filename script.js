@@ -799,10 +799,27 @@ function createFavoritePosterBlob(work, coverImage) {
     canvas.height = height;
 
     const background = context.createLinearGradient(0, 0, 0, height);
-    background.addColorStop(0, "#181311");
-    background.addColorStop(1, "#0d0b0a");
+    background.addColorStop(0, period === "anpu" ? "#1b1a21" : "#181311");
+    background.addColorStop(1, period === "anpu" ? "#121218" : "#0d0b0a");
     context.fillStyle = background;
     context.fillRect(0, 0, width, height);
+
+    if (period === "anpu") {
+      // 安溥時期收藏卡片：參照張懸打分卡片，用專輯封面模糊版鋪底再壓暗色遮罩
+      context.save();
+      const coverScale = Math.max(width / coverImage.width, height / coverImage.height) * 1.06;
+      const drawW = coverImage.width * coverScale;
+      const drawH = coverImage.height * coverScale;
+      if ("filter" in context) context.filter = "blur(18px) brightness(0.72) saturate(0.52)";
+      context.globalAlpha = 0.78;
+      context.drawImage(coverImage, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+      context.restore();
+      const veil = context.createLinearGradient(0, 0, 0, height);
+      veil.addColorStop(0, "rgba(20, 19, 25, 0.70)");
+      veil.addColorStop(1, "rgba(20, 19, 25, 0.86)");
+      context.fillStyle = veil;
+      context.fillRect(0, 0, width, height);
+    }
 
     context.save();
     context.globalAlpha = 0.16;
@@ -953,12 +970,13 @@ function createReviewPosterBlob(work, coverImage, review) {
     const titleFont = titleCjk ? '"Noto Serif SC", "Songti SC", "SimSun", serif' : '"Bodoni Moda", "Bodoni MT", Georgia, serif';
     const titleWeight = titleCjk ? "600" : "italic 400";
     const brand = posterBrandEn();
-    const darkTheme = period === "zhangxuan";
-    const ink = darkTheme ? "#f4ede5" : "#171412";
-    const inkSoft = darkTheme ? "#c2b6ab" : "#6a6159";
-    const inkFaint = darkTheme ? "#91837a" : "#9a9086";
-    const ruleColor = darkTheme ? "rgba(244, 237, 229, 0.18)" : "rgba(23, 20, 18, 0.18)";
-    const accentRed = darkTheme ? "#ef5a4c" : "#e23a2e";
+    const darkTheme = true;
+    const anpuTheme = period === "anpu";
+    const ink = anpuTheme ? "#e4dcd8" : "#f4ede5";
+    const inkSoft = anpuTheme ? "#c2b9c1" : "#c2b6ab";
+    const inkFaint = anpuTheme ? "#938c98" : "#91837a";
+    const ruleColor = anpuTheme ? "rgba(228, 220, 216, 0.18)" : "rgba(244, 237, 229, 0.18)";
+    const accentRed = anpuTheme ? "#d6a0a0" : "#ef5a4c";
     const artistName = period === "anpu" ? "安溥" : "張懸";
     const artistEn = period === "anpu" ? "Anpu" : "Zhang Xuan";
     const metaLine = [work.date, work.typeText].filter(Boolean).join("  ·  ") || L("专辑档案", "專輯檔案");
@@ -991,32 +1009,30 @@ function createReviewPosterBlob(work, coverImage, review) {
     height = Math.max(1350, Math.ceil((footerY + 110) / 20) * 20);
     canvas.height = height;
 
-    if (darkTheme) {
-      // 張懸時期：深色底 + 專輯封面模糊版，不使用亮色紙面
-      const baseBg = context.createLinearGradient(0, 0, 0, height);
-      baseBg.addColorStop(0, "#1a1513");
-      baseBg.addColorStop(1, "#0d0b0a");
-      context.fillStyle = baseBg;
-      context.fillRect(0, 0, width, height);
+    // 兩時期打分卡片統一：深色底 + 專輯封面模糊版，不使用亮色紙面；
+    // 安溥改用暖灰紫遮罩並降低飽和，以承接柔霧水彩配色、避免《9522》大紅過於刺眼。
+    const baseBg = context.createLinearGradient(0, 0, 0, height);
+    baseBg.addColorStop(0, anpuTheme ? "#1b1a21" : "#1a1513");
+    baseBg.addColorStop(1, anpuTheme ? "#121218" : "#0d0b0a");
+    context.fillStyle = baseBg;
+    context.fillRect(0, 0, width, height);
 
-      context.save();
-      const coverScale = Math.max(width / coverImage.width, height / coverImage.height) * 1.06;
-      const drawW = coverImage.width * coverScale;
-      const drawH = coverImage.height * coverScale;
-      if ("filter" in context) context.filter = "blur(16px) brightness(0.82) saturate(0.95)";
-      context.globalAlpha = 0.85;
-      context.drawImage(coverImage, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
-      context.restore();
+    context.save();
+    const coverScale = Math.max(width / coverImage.width, height / coverImage.height) * 1.06;
+    const drawW = coverImage.width * coverScale;
+    const drawH = coverImage.height * coverScale;
+    if ("filter" in context) context.filter = anpuTheme
+      ? "blur(16px) brightness(0.72) saturate(0.52)"
+      : "blur(16px) brightness(0.82) saturate(0.95)";
+    context.globalAlpha = anpuTheme ? 0.78 : 0.85;
+    context.drawImage(coverImage, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+    context.restore();
 
-      const veil = context.createLinearGradient(0, 0, 0, height);
-      veil.addColorStop(0, "rgba(14, 11, 10, 0.62)");
-      veil.addColorStop(1, "rgba(14, 11, 10, 0.82)");
-      context.fillStyle = veil;
-      context.fillRect(0, 0, width, height);
-    } else {
-      context.fillStyle = "#f4efe7";
-      context.fillRect(0, 0, width, height);
-    }
+    const veil = context.createLinearGradient(0, 0, 0, height);
+    veil.addColorStop(0, anpuTheme ? "rgba(20, 19, 25, 0.70)" : "rgba(14, 11, 10, 0.62)");
+    veil.addColorStop(1, anpuTheme ? "rgba(20, 19, 25, 0.86)" : "rgba(14, 11, 10, 0.82)");
+    context.fillStyle = veil;
+    context.fillRect(0, 0, width, height);
 
     context.save();
     context.globalAlpha = darkTheme ? 0.14 : 0.08;
@@ -1026,7 +1042,7 @@ function createReviewPosterBlob(work, coverImage, review) {
     context.fill();
     context.restore();
 
-    context.fillStyle = darkTheme ? "rgba(16, 13, 12, 0.86)" : "#181413";
+    context.fillStyle = anpuTheme ? "rgba(22, 21, 28, 0.88)" : "rgba(16, 13, 12, 0.86)";
     context.fillRect(0, 0, width, 98);
     context.fillStyle = accentRed;
     context.fillRect(0, 98, width, 6);
@@ -1035,16 +1051,16 @@ function createReviewPosterBlob(work, coverImage, review) {
     context.fillStyle = "#f4ede5";
     context.font = '700 22px "Helvetica Neue", Arial, sans-serif';
     context.fillText(`${brand}  ·  ALBUM REVIEW`, 64, 60);
-    context.fillStyle = "#d9b18a";
+    context.fillStyle = anpuTheme ? "#d2bea6" : "#d9b18a";
     context.textAlign = "right";
     context.fillText("MY PITCHFORK", width - 64, 60);
     context.textAlign = "left";
 
     context.save();
-    context.shadowColor = "rgba(23, 20, 18, 0.26)";
+    context.shadowColor = anpuTheme ? "rgba(8, 7, 12, 0.5)" : "rgba(23, 20, 18, 0.26)";
     context.shadowBlur = 36;
     context.shadowOffsetY = 18;
-    context.fillStyle = "#1b1715";
+    context.fillStyle = anpuTheme ? "#1b1a21" : "#1b1715";
     context.fillRect(64, 154, 440, 440);
     context.restore();
     context.drawImage(coverImage, 64, 154, 440, 440);
